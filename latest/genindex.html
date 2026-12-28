@@ -7,7 +7,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; Warp 1.21.0.dev0</title>
+    <title>Index &#8212; Warp 1.22.0.dev0</title>
   
   
   
@@ -42,7 +42,7 @@
 
 
 
-    <script src="_static/documentation_options.js?v=6078d90f"></script>
+    <script src="_static/documentation_options.js?v=e52d269e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -67,7 +67,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.0.dev0" />
+  <meta name="docsearch:version" content="1.22.0.dev0" />
   
     
     <script src="_static/searchtools.js"></script>
@@ -144,11 +144,11 @@
       
     
     
-    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a></div>
     
@@ -284,11 +284,11 @@
       
     
     
-    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a>
 
@@ -557,6 +557,8 @@
 </li>
       <li><a href="api_reference/_generated/warp.Launch.html#warp.Launch.adjoint">adjoint (warp.Launch attribute)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.optim.linear.MultiRHSOperator.html#warp.optim.linear.MultiRHSOperator.algorithm">algorithm (warp.optim.linear.MultiRHSOperator property)</a>
+</li>
       <li><a href="api_reference/_generated/warp.tile.html#warp.tile.align">align() (warp.tile method)</a>
 </li>
       <li><a href="api_reference/_generated/warp.tile.html#warp.tile.alignment">alignment (warp.tile attribute)</a>
@@ -700,6 +702,8 @@
 </li>
       </ul></li>
       <li><a href="api_reference/_generated/warp.fem.BasisSpace.html#warp.fem.BasisSpace">BasisSpace (class in warp.fem)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.optim.linear.FSAI.html#warp.optim.linear.FSAI.batch_algorithm">batch_algorithm (warp.optim.linear.FSAI property)</a>
 </li>
       <li><a href="api_reference/_generated/warp.optim.linear.LinearOperator.html#warp.optim.linear.LinearOperator.batch_count">batch_count (warp.optim.linear.LinearOperator property)</a>
 </li>
@@ -941,6 +945,8 @@
 </li>
       <li><a href="api_reference/_generated/warp.capture_end.html#warp.capture_end">capture_end() (in module warp)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.capture_get_dependencies.html#warp.capture_get_dependencies">capture_get_dependencies() (in module warp)</a>
+</li>
       <li><a href="api_reference/_generated/warp.capture_if.html#warp.capture_if">capture_if() (in module warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.capture_launch.html#warp.capture_launch">capture_launch() (in module warp)</a>
@@ -951,7 +957,11 @@
 </li>
       <li><a href="api_reference/_generated/warp.capture_save.html#warp.capture_save">capture_save() (in module warp)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.capture_set_dependencies.html#warp.capture_set_dependencies">capture_set_dependencies() (in module warp)</a>
+</li>
       <li><a href="api_reference/_generated/warp.capture_while.html#warp.capture_while">capture_while() (in module warp)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.CaptureDependency.html#warp.CaptureDependency">CaptureDependency (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.CaptureMode.html#warp.CaptureMode">CaptureMode (class in warp)</a>
 </li>
@@ -1235,6 +1245,12 @@
       </ul></li>
       <li><a href="language_reference/_generated/warp.closest_point_edge_edge.html#warp._src.lang.closest_point_edge_edge">closest_point_edge_edge() (in module warp._src.lang)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.geometry.closest_point_point_tri.html#warp.geometry.closest_point_point_tri">closest_point_point_tri() (in module warp.geometry)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.closest_point_seg_seg.html#warp.geometry.closest_point_seg_seg">closest_point_seg_seg() (in module warp.geometry)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.closest_point_seg_tri.html#warp.geometry.closest_point_seg_tri">closest_point_seg_tri() (in module warp.geometry)</a>
+</li>
       <li><a href="api_reference/_generated/warp.Launch.html#warp.Launch.cluster_dim">cluster_dim (warp.Launch attribute)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.AdaptiveNanogrid.html#warp.fem.AdaptiveNanogrid.coarse_ijk">coarse_ijk (warp.fem.AdaptiveNanogrid attribute)</a>
@@ -1339,6 +1355,8 @@
 </li>
       <li><a href="api_reference/_generated/warp.MemoryKind.html#warp.MemoryKind.CUDA_MEMPOOL">CUDA_MEMPOOL (warp.MemoryKind attribute)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.CaptureDependency.html#warp.CaptureDependency.cuda_node">cuda_node (warp.CaptureDependency property)</a>
+</li>
       <li><a href="api_reference/_generated/warp.config.cuda_output.html#warp.config.cuda_output">cuda_output (in module warp.config)</a>
 </li>
       <li><a href="api_reference/_generated/warp.cuda_profiler_start.html#warp.cuda_profiler_start">cuda_profiler_start() (in module warp)</a>
@@ -1418,6 +1436,8 @@
       <li><a href="api_reference/_generated/warp.geometry.delaunay_edge_flip.html#warp.geometry.delaunay_edge_flip">delaunay_edge_flip() (in module warp.geometry)</a>
 </li>
       <li><a href="api_reference/_generated/warp.array.html#warp.array.deleter">deleter (warp.array attribute)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.Module.html#warp.Module.dependents">dependents (warp.Module attribute)</a>
 </li>
       <li><a href="api_reference/_generated/warp.Texture.html#warp.Texture.depth">depth (warp.Texture property)</a>
 </li>
@@ -1662,7 +1682,15 @@
 </li>
         <li><a href="api_reference/_generated/warp.fem.space.shape.TriangleShapeFunction.html#warp.fem.space.shape.TriangleShapeFunction.EDGE">(warp.fem.space.shape.TriangleShapeFunction attribute)</a>
 </li>
+        <li><a href="api_reference/_generated/warp.geometry.SegmentFeature.html#warp.geometry.SegmentFeature.EDGE">(warp.geometry.SegmentFeature attribute)</a>
+</li>
       </ul></li>
+      <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.EDGE_01">EDGE_01 (warp.geometry.TriangleFeature attribute)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.EDGE_02">EDGE_02 (warp.geometry.TriangleFeature attribute)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.EDGE_12">EDGE_12 (warp.geometry.TriangleFeature attribute)</a>
+</li>
       <li><a href="api_reference/_generated/warp.fem.Grid3D.html#warp.fem.Grid3D.edge_count">edge_count() (warp.fem.Grid3D method)</a>
 
       <ul>
@@ -1759,6 +1787,18 @@
         <li><a href="api_reference/_generated/warp.fem.GeometryDomain.html#warp.fem.GeometryDomain.element_environment_index">(warp.fem.GeometryDomain attribute)</a>
 </li>
         <li><a href="api_reference/_generated/warp.fem.Sides.html#warp.fem.Sides.element_environment_index">(warp.fem.Sides property)</a>
+</li>
+      </ul></li>
+      <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.element_independent_points">element_independent_points (warp.fem.Quadrature attribute)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.fem.RegularQuadrature.html#warp.fem.RegularQuadrature.element_independent_points">(warp.fem.RegularQuadrature attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api_reference/_generated/warp.fem.BasisSpace.html#warp.fem.BasisSpace.element_independent_weights">element_independent_weights (warp.fem.BasisSpace attribute)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.fem.ShapeBasisSpace.html#warp.fem.ShapeBasisSpace.element_independent_weights">(warp.fem.ShapeBasisSpace property)</a>
 </li>
       </ul></li>
       <li><a href="api_reference/_generated/warp.fem.element_index.html#warp.fem.element_index">element_index (in module warp.fem)</a>
@@ -1867,6 +1907,8 @@
         <li><a href="api_reference/_generated/warp.fem.space.shape.TrianglePolynomialShapeFunctions.html#warp.fem.space.shape.TrianglePolynomialShapeFunctions.element_node_triangulation">(warp.fem.space.shape.TrianglePolynomialShapeFunctions method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.Cells.html#warp.fem.Cells.element_normal">element_normal (warp.fem.Cells property)</a>
 
       <ul>
@@ -1875,8 +1917,6 @@
         <li><a href="api_reference/_generated/warp.fem.Sides.html#warp.fem.Sides.element_normal">(warp.fem.Sides property)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.Sides.html#warp.fem.Sides.element_outer_cell_coords">element_outer_cell_coords (warp.fem.Sides property)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.Sides.html#warp.fem.Sides.element_outer_cell_index">element_outer_cell_index (warp.fem.Sides property)</a>
@@ -2053,6 +2093,8 @@
       </ul></li>
       <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.evaluation_point_element_index">evaluation_point_element_index (warp.fem.Quadrature attribute)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.evaluation_points_per_element">evaluation_points_per_element() (warp.fem.Quadrature method)</a>
+</li>
       <li><a href="api_reference/_generated/warp.Event.html#warp.Event">Event (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.Event.html#warp.Event.Flags">Event.Flags (class in warp)</a>
@@ -2101,6 +2143,8 @@
 
       <ul>
         <li><a href="api_reference/_generated/warp.fem.space.shape.TetrahedronShapeFunction.html#warp.fem.space.shape.TetrahedronShapeFunction.FACE">(warp.fem.space.shape.TetrahedronShapeFunction attribute)</a>
+</li>
+        <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.FACE">(warp.geometry.TriangleFeature attribute)</a>
 </li>
       </ul></li>
       <li><a href="api_reference/_generated/warp.MeshQueryPoint.html#warp.MeshQueryPoint.face">face (warp.MeshQueryPoint attribute)</a>
@@ -2219,10 +2263,10 @@
       </ul></li>
       <li><a href="api_reference/_generated/warp.fem.SpaceRestriction.html#warp.fem.SpaceRestriction.fill_node_arg">fill_node_arg() (warp.fem.SpaceRestriction method)</a>
 </li>
-      <li><a href="api_reference/_generated/warp.fem.SpacePartition.html#warp.fem.SpacePartition.fill_partition_arg">fill_partition_arg() (warp.fem.SpacePartition method)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="api_reference/_generated/warp.fem.SpacePartition.html#warp.fem.SpacePartition.fill_partition_arg">fill_partition_arg() (warp.fem.SpacePartition method)</a>
+</li>
       <li><a href="api_reference/_generated/warp.fem.AdaptiveNanogrid.html#warp.fem.AdaptiveNanogrid.fill_side_arg">fill_side_arg() (warp.fem.AdaptiveNanogrid method)</a>
 
       <ul>
@@ -2681,8 +2725,6 @@
 </li>
       <li><a href="api_reference/_generated/warp.fem.ImplicitField.html#warp.fem.ImplicitField">ImplicitField (class in warp.fem)</a>
 </li>
-      <li><a href="api_reference/_generated/warp.Module.html#warp.Module.increment_id">increment_id() (warp.Module method)</a>
-</li>
       <li><a href="api_reference/_generated/warp.indexedarray.html#warp.indexedarray">indexedarray (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.indexedarray1d.html#warp.indexedarray1d">indexedarray1d() (in module warp)</a>
@@ -2703,6 +2745,8 @@
         <li><a href="api_reference/_generated/warp.geometry.IsoSurfaceMarchingCubes.html#warp.geometry.IsoSurfaceMarchingCubes.indices">(warp.geometry.IsoSurfaceMarchingCubes attribute)</a>
 </li>
         <li><a href="api_reference/_generated/warp.geometry.IsoSurfaceNets.html#warp.geometry.IsoSurfaceNets.indices">(warp.geometry.IsoSurfaceNets attribute)</a>
+</li>
+        <li><a href="api_reference/_generated/warp.Mesh.html#warp.Mesh.indices">(warp.Mesh property)</a>
 </li>
       </ul></li>
       <li><a href="api_reference/_generated/warp.INF.html#warp.INF">INF (in module warp)</a>
@@ -3699,6 +3743,8 @@
 </li>
       <li><a href="language_reference/_generated/warp.mesh_query_point_sign_normal.html#warp._src.lang.mesh_query_point_sign_normal">mesh_query_point_sign_normal() (in module warp._src.lang)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.geometry.mesh_query_point_sign_normal_with_topology.html#warp.geometry.mesh_query_point_sign_normal_with_topology">mesh_query_point_sign_normal_with_topology() (in module warp.geometry)</a>
+</li>
       <li><a href="language_reference/_generated/warp.mesh_query_point_sign_parity.html#warp._src.lang.mesh_query_point_sign_parity">mesh_query_point_sign_parity() (in module warp._src.lang)</a>
 </li>
       <li><a href="language_reference/_generated/warp.mesh_query_point_sign_winding_number.html#warp._src.lang.mesh_query_point_sign_winding_number">mesh_query_point_sign_winding_number() (in module warp._src.lang)</a>
@@ -3912,6 +3958,10 @@
 </li>
       <li><a href="api_reference/_generated/warp.fem.Nanogrid.html#warp.fem.Nanogrid">Nanogrid (class in warp.fem)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.experimental.build.native_func.html#warp.experimental.build.native_func">native_func() (in module warp.experimental.build)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.experimental.build.native_type.html#warp.experimental.build.native_type">native_type() (in module warp.experimental.build)</a>
+</li>
       <li><a href="api_reference/_generated/warp.sparse.BsrMatrix.html#warp.sparse.BsrMatrix.ncol">ncol (warp.sparse.BsrMatrix attribute)</a>
 </li>
       <li><a href="api_reference/_generated/warp.array.html#warp.array.ndim">ndim (warp.array attribute)</a>
@@ -3938,6 +3988,8 @@
 </li>
       <li><a href="api_reference/_generated/warp.fem.node_count.html#warp.fem.node_count">node_count (in module warp.fem)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.FunctionSpace.html#warp.fem.FunctionSpace.node_count">node_count() (warp.fem.FunctionSpace method)</a>
 
       <ul>
@@ -3948,8 +4000,6 @@
         <li><a href="api_reference/_generated/warp.fem.SpaceTopology.html#warp.fem.SpaceTopology.node_count">(warp.fem.SpaceTopology method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.SpaceRestriction.html#warp.fem.SpaceRestriction.node_count_sync">node_count_sync() (warp.fem.SpaceRestriction method)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.FunctionSpace.html#warp.fem.FunctionSpace.NODE_DOF_COUNT">NODE_DOF_COUNT (warp.fem.FunctionSpace attribute)</a>
@@ -4216,10 +4266,10 @@
 </li>
       <li><a href="api_reference/_generated/warp.fem.ExplicitQuadrature.html#warp.fem.ExplicitQuadrature.point_count">point_count (warp.fem.ExplicitQuadrature attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.point_count">point_count() (warp.fem.Quadrature static method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.point_evaluation_index">point_evaluation_index() (warp.fem.Quadrature static method)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.point_index">point_index() (warp.fem.Quadrature static method)</a>
@@ -4265,6 +4315,8 @@
       <li><a href="api_reference/_generated/warp.fem.project_system_rhs.html#warp.fem.project_system_rhs">project_system_rhs() (in module warp.fem)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.Element.html#warp.fem.Element.prototype">prototype (warp.fem.Element property)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.pseudonormal_sign.html#warp.geometry.pseudonormal_sign">pseudonormal_sign() (in module warp.geometry)</a>
 </li>
       <li><a href="api_reference/_generated/warp.array.html#warp.array.ptr">ptr (warp.array attribute)</a>
 
@@ -4588,6 +4640,8 @@
       </ul></li>
       <li><a href="api_reference/_generated/warp.HashGrid.html#warp.HashGrid.reserve">reserve() (warp.HashGrid method)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.optim.linear.FSAI.html#warp.optim.linear.FSAI.reserve_batch">reserve_batch() (warp.optim.linear.FSAI method)</a>
+</li>
       <li><a href="api_reference/_generated/warp.Tape.html#warp.Tape.reset">reset() (warp.Tape method)</a>
 </li>
       <li><a href="api_reference/_generated/warp.optim.Adam.html#warp.optim.Adam.reset_internal_state">reset_internal_state() (warp.optim.Adam method)</a>
@@ -4729,6 +4783,8 @@
       <li><a href="api_reference/_generated/warp.ScopedTimer.html#warp.ScopedTimer">ScopedTimer (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.utils.segmented_sort_pairs.html#warp.utils.segmented_sort_pairs">segmented_sort_pairs() (in module warp.utils)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.SegmentFeature.html#warp.geometry.SegmentFeature">SegmentFeature (class in warp.geometry)</a>
 </li>
       <li><a href="language_reference/_generated/warp.select.html#warp._src.lang.select">select() (in module warp._src.lang)</a>
 </li>
@@ -5400,6 +5456,20 @@
 </li>
       <li><a href="api_reference/_generated/warp.fem.TemporaryStore.html#warp.fem.TemporaryStore.Pool.Deleter">TemporaryStore.Pool.Deleter (class in warp.fem)</a>
 </li>
+      <li><a href="api_reference/_generated/warp.fem.ShapeFunction.html#warp.fem.ShapeFunction.tensor_product_nodes_1d">tensor_product_nodes_1d() (warp.fem.ShapeFunction method)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.fem.space.shape.CubeTripolynomialShapeFunctions.html#warp.fem.space.shape.CubeTripolynomialShapeFunctions.tensor_product_nodes_1d">(warp.fem.space.shape.CubeTripolynomialShapeFunctions method)</a>
+</li>
+        <li><a href="api_reference/_generated/warp.fem.space.shape.SquareBipolynomialShapeFunctions.html#warp.fem.space.shape.SquareBipolynomialShapeFunctions.tensor_product_nodes_1d">(warp.fem.space.shape.SquareBipolynomialShapeFunctions method)</a>
+</li>
+      </ul></li>
+      <li><a href="api_reference/_generated/warp.fem.Quadrature.html#warp.fem.Quadrature.tensor_product_points_1d">tensor_product_points_1d() (warp.fem.Quadrature method)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.fem.RegularQuadrature.html#warp.fem.RegularQuadrature.tensor_product_points_1d">(warp.fem.RegularQuadrature method)</a>
+</li>
+      </ul></li>
       <li><a href="api_reference/_generated/warp.fem.field.TestField.html#warp.fem.field.TestField">TestField (class in warp.fem.field)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.Tetmesh.html#warp.fem.Tetmesh.tet_edge_indices">tet_edge_indices (warp.fem.Tetmesh property)</a>
@@ -5580,12 +5650,12 @@
 </li>
       <li><a href="language_reference/_generated/warp.tile_zeros.html#warp._src.lang.tile_zeros">tile_zeros() (in module warp._src.lang)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.render.OpenGLRenderer.html#warp.render.OpenGLRenderer.tiled_rendering">tiled_rendering (warp.render.OpenGLRenderer property)</a>
 </li>
       <li><a href="api_reference/_generated/warp.TIMING_ALL.html#warp.TIMING_ALL">TIMING_ALL (in module warp)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.timing_begin.html#warp.timing_begin">timing_begin() (in module warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.timing_end.html#warp.timing_end">timing_end() (in module warp)</a>
@@ -5745,6 +5815,8 @@
       <li><a href="api_reference/_generated/warp.fem.field.TrialField.html#warp.fem.field.TrialField">TrialField (class in warp.fem.field)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.Element.html#warp.fem.Element.TRIANGLE">TRIANGLE (warp.fem.Element attribute)</a>
+</li>
+      <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature">TriangleFeature (class in warp.geometry)</a>
 </li>
       <li><a href="api_reference/_generated/warp.fem.space.shape.TriangleNedelecFirstKindShapeFunctions.html#warp.fem.space.shape.TriangleNedelecFirstKindShapeFunctions">TriangleNedelecFirstKindShapeFunctions (class in warp.fem.space.shape)</a>
 </li>
@@ -6054,12 +6126,12 @@
 </li>
       <li><a href="api_reference/_generated/warp.vec4b.html#warp.vec4b">vec4b (class in warp)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.vec4d.html#warp.vec4d">vec4d (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.vec4f.html#warp.vec4f">vec4f (class in warp)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="api_reference/_generated/warp.vec4h.html#warp.vec4h">vec4h (class in warp)</a>
 </li>
       <li><a href="api_reference/_generated/warp.vec4i.html#warp.vec4i">vec4i (class in warp)</a>
@@ -6106,6 +6178,20 @@
         <li><a href="api_reference/_generated/warp.fem.space.shape.TriangleShapeFunction.html#warp.fem.space.shape.TriangleShapeFunction.VERTEX">(warp.fem.space.shape.TriangleShapeFunction attribute)</a>
 </li>
       </ul></li>
+      <li><a href="api_reference/_generated/warp.geometry.SegmentFeature.html#warp.geometry.SegmentFeature.VERTEX_0">VERTEX_0 (warp.geometry.SegmentFeature attribute)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.VERTEX_0">(warp.geometry.TriangleFeature attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api_reference/_generated/warp.geometry.SegmentFeature.html#warp.geometry.SegmentFeature.VERTEX_1">VERTEX_1 (warp.geometry.SegmentFeature attribute)</a>
+
+      <ul>
+        <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.VERTEX_1">(warp.geometry.TriangleFeature attribute)</a>
+</li>
+      </ul></li>
+      <li><a href="api_reference/_generated/warp.geometry.TriangleFeature.html#warp.geometry.TriangleFeature.VERTEX_2">VERTEX_2 (warp.geometry.TriangleFeature attribute)</a>
+</li>
       <li><a href="api_reference/_generated/warp.fem.Grid2D.html#warp.fem.Grid2D.vertex_count">vertex_count() (warp.fem.Grid2D method)</a>
 
       <ul>

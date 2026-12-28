@@ -146,6 +146,29 @@ The following excerpt from the introductory example ``warp/examples/fem/example_
     arbitrary operations are permitted. However, the result of the form must remain linear in the test and trial fields. 
     This strategy is demonstrated in the ``example_mixed_elasticity.py`` example.
 
+Matrix-free operators
+---------------------
+
+Iterative solvers only need the products of a bilinear form with vectors. With ``assembly="matrix_free"``,
+:func:`.integrate` returns a :class:`warp.optim.linear.LinearOperator` instead of a :class:`warp.sparse.BsrMatrix`:
+the integrand is evaluated once at each quadrature point, and each product sums these values against the test and
+trial shape functions without forming the matrix. This saves memory and assembly time for high-order spaces, whose
+matrices have many nonzeros per row:
+
+.. code-block:: python
+
+    operator = integrate(
+        diffusion_form, fields={"u": trial, "v": test}, values={"nu": viscosity}, assembly="matrix_free"
+    )
+
+    x = wp.zeros_like(rhs)
+    wp.optim.linear.cg(operator, b=rhs, x=x)
+
+The operator has the same shape and accepts the same vectors as the matrix that ``assembly="dispatch"`` would
+assemble, and the integrand has the same restrictions. Operators keep the quadrature point values, along with the
+geometry, space, and quadrature in effect when they were built, so they must be rebuilt when any of those change.
+An operator built during CUDA graph capture may only be used within that capture.
+
 Differentiating an energy
 -------------------------
 
@@ -178,12 +201,9 @@ are computed:
   so the derivatives are exact up to rounding. The energy, and any ``@wp.func`` it
   calls with field values, must accept jets: annotate such arguments with ``Any``.
   Residuals support scalar, ``vec2``, ``vec3``, and 2x2, 3x3, 2x3, and 3x2 matrix
-  field values; ``wp.ddot`` and
-  ``wp.outer`` have no jet overloads, so write, for instance,
-  ``wp.trace(wp.transpose(F) * F)`` instead of ``wp.ddot(F, F)``. Tangents use
-  second-order jets (see :func:`warp.JetSpace2`), which support scalar, ``vec2``,
-  and ``vec3`` values but not matrices, so tangents of energies of a vector field's
-  gradient are not yet available with jets.
+  field values. For tangents, the FEM field evaluator constructs scalar, ``vec2``, and ``vec3``
+  second-order jets (see :func:`warp.JetSpace2`). Use ``"reverse_over_forward"`` for tangents of
+  energies that evaluate a vector field's gradient.
 - ``"reverse_over_forward"`` computes the same exact residuals as ``"jets"``. Tangents
   evaluate the energy with first-order jets along a trial direction, and differentiate
   that directional derivative in reverse mode with :func:`warp.grad` with respect to the test

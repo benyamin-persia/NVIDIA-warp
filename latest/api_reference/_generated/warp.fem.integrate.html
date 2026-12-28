@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>warp.fem.integrate &#8212; Warp 1.21.0.dev0</title>
+    <title>warp.fem.integrate &#8212; Warp 1.22.0.dev0</title>
   
   
   
@@ -43,7 +43,7 @@
 
 
 
-    <script src="../../_static/documentation_options.js?v=6078d90f"></script>
+    <script src="../../_static/documentation_options.js?v=e52d269e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -70,7 +70,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.0.dev0" />
+  <meta name="docsearch:version" content="1.22.0.dev0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -147,11 +147,11 @@
       
     
     
-    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a></div>
     
@@ -291,11 +291,11 @@
       
     
     
-    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="../../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a>
 
@@ -535,8 +535,11 @@
 <dd><em class="sig-param"><span class="n"><span class="pre">differentiation_options</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>,</dd>
 </dl>
 
-<span class="sig-paren">)</span><a class="reference external" href="https://github.com/NVIDIA/warp/blob/main/warp/_src/fem/integrate.py#L2725-L3021"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#warp.fem.integrate" title="Link to this definition">#</a></dt>
+<span class="sig-paren">)</span><a class="reference external" href="https://github.com/NVIDIA/warp/blob/main/warp/_src/fem/integrate.py#L2957-L3269"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#warp.fem.integrate" title="Link to this definition">#</a></dt>
 <dd><p>Integrates a constant, linear or bilinear form, and returns a scalar, array, or sparse matrix, respectively.</p>
+<p>With <code class="docutils literal notranslate"><span class="pre">assembly=&quot;matrix_free&quot;</span></code>, bilinear forms are returned as a <a class="reference internal" href="warp.optim.linear.LinearOperator.html#warp.optim.linear.LinearOperator" title="warp.optim.linear.LinearOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">warp.optim.linear.LinearOperator</span></code></a>
+instead of a sparse matrix. Rebuild the operator when the integrand inputs, geometry, spaces, or quadrature
+change. Applications reuse the same scratch storage and must run serially when using CUDA streams.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -555,6 +558,7 @@
 - “nodal”: For linear or bilinear forms, use the test function nodes as the quadrature points. Assumes Lagrange interpolation functions are used, and no differential or DG operator is evaluated on the test or trial functions.
 - “generic”: Single-pass integration and shape-function evaluation. Makes no assumption about the integrand’s content, but may lead to many redundant computations.
 - “dispatch”: For linear or bilinear forms, first evaluate the form at quadrature points then dispatch to nodes in a second pass. More efficient for integrands that are expensive to evaluate. Incompatible with <cite>at_node</cite> and <cite>node_index</cite> operators on test or trial functions.
+- “matrix_free”: For bilinear forms only, evaluate the form at quadrature points as in “dispatch”, but instead of assembling a sparse matrix, return a <a class="reference internal" href="warp.optim.linear.LinearOperator.html#warp.optim.linear.LinearOperator" title="warp.optim.linear.LinearOperator"><code class="xref py py-class docutils literal notranslate"><span class="pre">warp.optim.linear.LinearOperator</span></code></a> that applies the form to vectors (for instance in <a class="reference internal" href="warp.optim.linear.cg_function.html#warp.optim.linear.cg" title="warp.optim.linear.cg"><code class="xref py py-func docutils literal notranslate"><span class="pre">warp.optim.linear.cg()</span></code></a>). The operator has the same shape and accepts the same vectors as the matrix that “dispatch” would assemble, and stores the per-quadrature-point values for its whole lifetime. Sums are computed in the geometry’s scalar type, regardless of <code class="docutils literal notranslate"><span class="pre">accumulate_dtype</span></code>. The operator must be rebuilt when the geometry, spaces, quadrature, fields or values change; it must not be applied concurrently on several CUDA streams, and if built during CUDA graph capture, it may only be used within that capture. Has the same restrictions as “dispatch”, and cannot be combined with <code class="docutils literal notranslate"><span class="pre">output</span></code>, <code class="docutils literal notranslate"><span class="pre">add</span></code> or <code class="docutils literal notranslate"><span class="pre">bsr_options</span></code>.
 - <cite>None</cite> (default): Automatically picks a suitable assembly strategy (either “generic” or “dispatch”)</p></li>
 <li><p><strong>add</strong> (<a class="reference internal" href="warp.bool.html#warp.bool" title="warp.bool"><em>bool</em></a>) – If True and <cite>output</cite> is provided, add the integration result to <cite>output</cite> instead of replacing its content</p></li>
 <li><p><strong>bsr_options</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) – Additional options to be passed to the sparse matrix construction algorithm.
@@ -590,8 +594,8 @@ requirement has undefined behavior.</p></li>
 <li><p><strong>differentiation</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) – Method for differentiating an energy with bound fields, one of
 <code class="docutils literal notranslate"><span class="pre">&quot;finite_difference&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;jets&quot;</span></code>, or <code class="docutils literal notranslate"><span class="pre">&quot;reverse_over_forward&quot;</span></code>. Jets evaluate the bound fields as
 forward-mode <a class="reference internal" href="warp.JetSpace.html#warp.JetSpace" title="warp.JetSpace"><code class="xref py py-func docutils literal notranslate"><span class="pre">warp.JetSpace()</span></code></a> values, so the energy and any function it calls must accept jets, for
-instance by using <code class="docutils literal notranslate"><span class="pre">Any</span></code> argument types. Tangent matrices use <a class="reference internal" href="warp.JetSpace2.html#warp.JetSpace2" title="warp.JetSpace2"><code class="xref py py-func docutils literal notranslate"><span class="pre">warp.JetSpace2()</span></code></a>, which
-supports scalar and vector values but not matrices, such as the gradient of a vector field.
+instance by using <code class="docutils literal notranslate"><span class="pre">Any</span></code> argument types. For tangent matrices, the FEM field evaluator constructs
+<a class="reference internal" href="warp.JetSpace2.html#warp.JetSpace2" title="warp.JetSpace2"><code class="xref py py-func docutils literal notranslate"><span class="pre">warp.JetSpace2()</span></code></a> jets for scalar, <code class="docutils literal notranslate"><span class="pre">vec2</span></code>, and <code class="docutils literal notranslate"><span class="pre">vec3</span></code> operator values.
 <code class="docutils literal notranslate"><span class="pre">&quot;reverse_over_forward&quot;</span></code> computes residuals like <code class="docutils literal notranslate"><span class="pre">&quot;jets&quot;</span></code>. Tangent matrices instead use
 first-order jets along each local trial component and differentiate them in reverse with
 <a class="reference internal" href="warp.grad.html#warp.grad" title="warp.grad"><code class="xref py py-func docutils literal notranslate"><span class="pre">warp.grad()</span></code></a>, so matrix values are supported and the state per quadrature point grows linearly,

@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Forward-mode jets &#8212; Warp 1.21.0.dev0</title>
+    <title>Forward-mode jets &#8212; Warp 1.22.0.dev0</title>
   
   
   
@@ -43,7 +43,7 @@
 
 
 
-    <script src="../_static/documentation_options.js?v=6078d90f"></script>
+    <script src="../_static/documentation_options.js?v=e52d269e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -71,7 +71,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.21.0.dev0" />
+  <meta name="docsearch:version" content="1.22.0.dev0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -148,11 +148,11 @@
       
     
     
-    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a></div>
     
@@ -292,11 +292,11 @@
       
     
     
-    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.21.0.dev0 - Home"/>
-    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.21.0.dev0 - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-blk-for-screen.svg" class="logo__image only-light" alt="Warp 1.22.0.dev0 - Home"/>
+    <img src="../_static/nvidia-logo-horiz-rgb-wht-for-screen.svg" class="logo__image only-dark pst-js-only" alt="Warp 1.22.0.dev0 - Home"/>
   
   
-    <p class="title logo__title">Warp 1.21.0.dev0</p>
+    <p class="title logo__title">Warp 1.22.0.dev0</p>
   
 </a>
 
@@ -754,7 +754,7 @@ giving width 12.</p>
 <section id="construct-jets-from-components">
 <h3>Construct jets from components<a class="headerlink" href="#construct-jets-from-components" title="Link to this heading">#</a></h3>
 <p>Use jet-space helpers to construct jets from components. For example, use <code class="docutils literal notranslate"><span class="pre">J.make_vec3(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> with three scalar
-jets or <code class="docutils literal notranslate"><span class="pre">J.make_mat33()</span></code> with three column jets in a first-order space. The ordinary <code class="docutils literal notranslate"><span class="pre">wp.vec3()</span></code> and <code class="docutils literal notranslate"><span class="pre">wp.mat33()</span></code>
+jets or <code class="docutils literal notranslate"><span class="pre">J.make_mat33(c0,</span> <span class="pre">c1,</span> <span class="pre">c2)</span></code> with three column jets in either jet order. The ordinary <code class="docutils literal notranslate"><span class="pre">wp.vec3()</span></code> and <code class="docutils literal notranslate"><span class="pre">wp.mat33()</span></code>
 constructors expect plain values. You can also assign components of an existing jet, as in <code class="docutils literal notranslate"><span class="pre">v[i]</span> <span class="pre">=</span> <span class="pre">s</span></code> or <code class="docutils literal notranslate"><span class="pre">F[i,</span> <span class="pre">j]</span> <span class="pre">=</span> <span class="pre">s</span></code>.</p>
 </section>
 </section>
@@ -887,8 +887,17 @@ which runs with <code class="docutils literal notranslate"><span class="pre">pyt
 You can also compute the Hessian one row at a time by combining first-order jets from <a class="reference internal" href="../api_reference/_generated/warp.JetSpace.html#warp.JetSpace" title="warp.JetSpace"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.JetSpace</span></code></a>
 with <a class="reference internal" href="../api_reference/_generated/warp.Tape.html#warp.Tape" title="warp.Tape"><code class="xref py py-class docutils literal notranslate"><span class="pre">wp.Tape</span></code></a> or <a class="reference internal" href="../api_reference/_generated/warp.grad.html#warp.grad" title="warp.grad"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.grad</span></code></a>. Reverse mode alone gives first derivatives in Warp.</p>
 <p>Pass the input types to <a class="reference internal" href="../api_reference/_generated/warp.JetSpace2.html#warp.JetSpace2" title="warp.JetSpace2"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.JetSpace2</span></code></a> and seed one value per slot as you would with
-<a class="reference internal" href="../api_reference/_generated/warp.JetSpace.html#warp.JetSpace" title="warp.JetSpace"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.JetSpace</span></code></a>. Second-order slots can be scalars, <code class="docutils literal notranslate"><span class="pre">vec2</span></code>, <code class="docutils literal notranslate"><span class="pre">vec3</span></code>, or <code class="docutils literal notranslate"><span class="pre">quat</span></code>. The total number
-of scalar components in the slots sets the width. <code class="docutils literal notranslate"><span class="pre">JetSpace2</span></code> has no <code class="docutils literal notranslate"><span class="pre">width</span></code> argument or <code class="docutils literal notranslate"><span class="pre">directional()</span></code> helper.</p>
+<a class="reference internal" href="../api_reference/_generated/warp.JetSpace.html#warp.JetSpace" title="warp.JetSpace"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.JetSpace</span></code></a>. Second-order slots can be scalars, <code class="docutils literal notranslate"><span class="pre">vec2</span></code>, <code class="docutils literal notranslate"><span class="pre">vec3</span></code>, <code class="docutils literal notranslate"><span class="pre">quat</span></code>, or matrices of shape
+2×2, 2×3, 3×2, or 3×3. Matrix entries occupy consecutive directions in row-major order. For example,
+<code class="docutils literal notranslate"><span class="pre">J2</span> <span class="pre">=</span> <span class="pre">wp.JetSpace2(wp.mat33)</span></code> gives <code class="docutils literal notranslate"><span class="pre">wp.determinant(J2.seed(F)).hess</span></code> shape 9×9 inside a kernel.
+To build a matrix from vector intermediates, pass its columns to <code class="docutils literal notranslate"><span class="pre">J2.make_mat22</span></code>, <code class="docutils literal notranslate"><span class="pre">J2.make_mat23</span></code>,
+<code class="docutils literal notranslate"><span class="pre">J2.make_mat32</span></code>, or <code class="docutils literal notranslate"><span class="pre">J2.make_mat33</span></code>. Indexing a matrix jet as <code class="docutils literal notranslate"><span class="pre">F[i,</span> <span class="pre">j]</span></code> returns a scalar jet with
+its own <code class="docutils literal notranslate"><span class="pre">value</span></code>, <code class="docutils literal notranslate"><span class="pre">grad</span></code>, and <code class="docutils literal notranslate"><span class="pre">hess</span></code>. Matrix jets support <code class="docutils literal notranslate"><span class="pre">svd2</span></code>, <code class="docutils literal notranslate"><span class="pre">svd3</span></code>, and, for symmetric
+matrices, <code class="docutils literal notranslate"><span class="pre">eig3</span></code>. At nearly repeated singular values or eigenvalues these operations differentiate the
+same clamped gap formulas as the first-order jets. Individual singular vectors and eigenvectors have
+no unique derivative at a repeated value.</p>
+<p>The total number of scalar components in the slots sets the width. <code class="docutils literal notranslate"><span class="pre">JetSpace2</span></code> has no <code class="docutils literal notranslate"><span class="pre">width</span></code> argument or
+<code class="docutils literal notranslate"><span class="pre">directional()</span></code> helper.</p>
 <p>For a second-order scalar jet, the types of the gradient <code class="docutils literal notranslate"><span class="pre">grad</span></code> and dense Hessian <code class="docutils literal notranslate"><span class="pre">hess</span></code> are
 <code class="docutils literal notranslate"><span class="pre">J2.grad_type_scalar</span></code> and <code class="docutils literal notranslate"><span class="pre">J2.hess_type_scalar</span></code>. The following kernel reads both fields and the energy value
 from the same jet.</p>
@@ -1198,12 +1207,42 @@ the kernel.</p></li>
 integers.</p></li>
 </ul>
 </section>
+<section id="numerical-range">
+<h3>Numerical range<a class="headerlink" href="#numerical-range" title="Link to this heading">#</a></h3>
+<p>Jet values follow the native operations, including where those overflow or underflow. For example, the float32
+<a class="reference internal" href="../language_reference/_generated/warp.length.html#warp._src.lang.length" title="warp._src.lang.length"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.length()</span></code></a> of <code class="docutils literal notranslate"><span class="pre">(1e20,</span> <span class="pre">1e20)</span></code> is <code class="docutils literal notranslate"><span class="pre">inf</span></code> for a jet, as it is natively.</p>
+<p>Derivatives follow the chain rule through each operation’s derivative formula, evaluated in the jet’s scalar type. They
+are accurate when the arguments, the derivatives, and the intermediate terms of those formulas are representable. Near
+the ends of the type’s range, an intermediate term can overflow or underflow although the derivative it contributes to
+is representable. The derivative then becomes <code class="docutils literal notranslate"><span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">inf</span></code>, or <code class="docutils literal notranslate"><span class="pre">NaN</span></code>:</p>
+<ul class="simple">
+<li><p>Second-order jets form <span class="math notranslate nohighlight">\(f''(x)\, g g^T\)</span> from the outer product of the gradient <span class="math notranslate nohighlight">\(g\)</span> with itself. In
+float32 that product overflows for gradient components above about <code class="docutils literal notranslate"><span class="pre">1.8e19</span></code>, so the Hessian of
+<code class="docutils literal notranslate"><span class="pre">wp.sin(1e20</span> <span class="pre">*</span> <span class="pre">t)</span></code> at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code> rather than <code class="docutils literal notranslate"><span class="pre">0</span></code>.</p></li>
+<li><p>The derivatives of <a class="reference internal" href="../language_reference/_generated/warp.log.html#warp._src.lang.log" title="warp._src.lang.log"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.log()</span></code></a>, <a class="reference internal" href="../language_reference/_generated/warp.pow.html#warp._src.lang.pow" title="warp._src.lang.pow"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.pow()</span></code></a>, and <a class="reference internal" href="../language_reference/_generated/warp.cbrt.html#warp._src.lang.cbrt" title="warp._src.lang.cbrt"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.cbrt()</span></code></a>
+contain powers of the argument, such as <span class="math notranslate nohighlight">\(1 / x^2\)</span>, that overflow for small arguments. In float32, the second
+derivative of <code class="docutils literal notranslate"><span class="pre">wp.log(1e-20</span> <span class="pre">+</span> <span class="pre">1e-30</span> <span class="pre">*</span> <span class="pre">t)</span></code> at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">NaN</span></code> rather than <code class="docutils literal notranslate"><span class="pre">-1e-20</span></code>.</p></li>
+<li><p>The derivatives of <a class="reference internal" href="../language_reference/_generated/warp.atan.html#warp._src.lang.atan" title="warp._src.lang.atan"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.atan()</span></code></a> and <a class="reference internal" href="../language_reference/_generated/warp.atan2.html#warp._src.lang.atan2" title="warp._src.lang.atan2"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.atan2()</span></code></a> divide by the sums of squares
+<span class="math notranslate nohighlight">\(1 + x^2\)</span> and <span class="math notranslate nohighlight">\(x^2 + y^2\)</span>, and their second derivatives by the squares of those sums. These divisors
+overflow for large arguments and, for <code class="docutils literal notranslate"><span class="pre">wp.atan2()</span></code>, underflow for small ones. In float32, the second derivative of
+<code class="docutils literal notranslate"><span class="pre">wp.atan2(s,</span> <span class="pre">s</span> <span class="pre">*</span> <span class="pre">(1.0</span> <span class="pre">+</span> <span class="pre">t))</span></code> at <code class="docutils literal notranslate"><span class="pre">t</span> <span class="pre">=</span> <span class="pre">0</span></code> is <code class="docutils literal notranslate"><span class="pre">0</span></code> for <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">1e10</span></code> and <code class="docutils literal notranslate"><span class="pre">NaN</span></code> for <code class="docutils literal notranslate"><span class="pre">s</span> <span class="pre">=</span> <span class="pre">1e-20</span></code>, rather than
+<code class="docutils literal notranslate"><span class="pre">0.5</span></code>.</p></li>
+</ul>
+<p>float16 jets form the powers and sums of squares in these formulas in float32 and round each result once, as native
+float16 builtins do (see <a class="reference internal" href="runtime.html#data-types"><span class="std std-ref">Data Types</span></a>). Other intermediates stay in float16, whose largest value is <code class="docutils literal notranslate"><span class="pre">65504</span></code>. In
+particular, the outer product of most second-order derivatives overflows for gradient components above about <code class="docutils literal notranslate"><span class="pre">256</span></code>.</p>
+<p>To stay clear of these limits:</p>
+<ul class="simple">
+<li><p>Keep arguments and seeds near unit scale, for example by nondimensionalizing the inputs. Derivatives are linear in
+the seeds: seeding a direction <span class="math notranslate nohighlight">\(c\, v\)</span> instead of <span class="math notranslate nohighlight">\(v\)</span> scales gradients by <span class="math notranslate nohighlight">\(c\)</span> and Hessians by
+<span class="math notranslate nohighlight">\(c^2\)</span>, so you can seed a scaled direction and divide the derivatives afterwards.</p></li>
+<li><p>Use float64 jets, such as <code class="docutils literal notranslate"><span class="pre">wp.JetSpace(1,</span> <span class="pre">dtype=wp.float64)</span></code>, when float32 values or derivatives approach these
+limits.</p></li>
+</ul>
+</section>
 <section id="current-gaps">
 <h3>Current gaps<a class="headerlink" href="#current-gaps" title="Link to this heading">#</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">JetSpace2</span></code> has no matrix jet types. Split a matrix input into columns or scalars and express the matrix
-computation in terms of those components. To use the supported matrix operations directly, combine first-order
-matrix jets with reverse mode.</p></li>
 <li><p>Warp does not support forward-over-reverse. A <a class="reference internal" href="../api_reference/_generated/warp.grad.html#warp.grad" title="warp.grad"><code class="xref py py-func docutils literal notranslate"><span class="pre">wp.grad</span></code></a> call can compile with a jet input. The returned
 adjoints describe sensitivities to the fields of the input jet. They do not give the forward derivative of the
 gradient. For second derivatives, see <a class="reference internal" href="#jets-hessians"><span class="std std-ref">Hessians</span></a>.</p></li>
@@ -1300,6 +1339,7 @@ gradient. For second derivatives, see <a class="reference internal" href="#jets-
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limitations">Limitations</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#type-and-width-requirements">Type and width requirements</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#numerical-range">Numerical range</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#current-gaps">Current gaps</a></li>
 </ul>
 </li>
