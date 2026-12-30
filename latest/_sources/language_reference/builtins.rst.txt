@@ -39,6 +39,7 @@ Scalar Math
    erfcinv
    erfinv
    exp
+   expm1
    floor
    frac
    isfinite
@@ -54,6 +55,7 @@ Scalar Math
    radians
    rint
    round
+   rsqrt
    sign
    sin
    sinh
